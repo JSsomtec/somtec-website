@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230F2A44%27/%3E%3Cpath d=%27M30 10 A22 22 0 0 0 30 54%27 fill=%27none%27 stroke=%27white%27 stroke-width=%276%27 stroke-dasharray=%275 6.52%27/%3E%3Ccircle cx=%2730%27 cy=%2732%27 r=%275%27 fill=%27white%27/%3E%3Ccircle cx=%2748%27 cy=%2732%27 r=%276%27 fill=%27%23F59F00%27/%3E%3C/svg%3E">
+<title>Somtec Mechatronics</title>
+<meta name="description" content="Somtec Mechatronics: een zelfstandig technisch partner die meedenkt, verantwoordelijkheid neemt en ontzorgt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* ===== Huisstijl Somtec (zelfde als de website) ===== */
+  :root {
+    --navy: #0F2A44;
+    --navy-donker: #0a1d30;
+    --navy-licht: #163a5c;
+    --oranje: #F59F00;
+    --tekst: #FFFFFF;
+    --tekst-zacht: #C9D3DD;
+    --lijn: rgba(255,255,255,.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: var(--navy);
+    font-family: Inter, "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+    color: var(--tekst);
+  }
+  .decor { position: absolute; right: -90px; top: 46%; transform: translateY(-50%); width: 420px; opacity: .07; pointer-events: none; }
+  .kaart > *:not(.decor) { position: relative; }
+
+  .kaart {
+    width: 100%; max-width: 580px;
+    background: var(--navy-donker);
+    position: relative; overflow: hidden;
+    border: 1px solid var(--lijn);
+    border-top: 5px solid var(--oranje);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    padding: 44px 40px 34px;
+  }
+
+  /* Logo zoals in de bovenbalk van de website */
+  .logo { display: flex; align-items: center; gap: 16px; }
+  .logo svg { width: 84px; height: 67px; flex: none; }
+  .logo .woord { display: flex; flex-direction: column; gap: 6px; line-height: 1; }
+  .logo .naam { font-family: Rajdhani, sans-serif; font-size: 2.6rem; font-weight: 700; letter-spacing: .2em; }
+  .logo .sub  { font-size: .68rem; font-weight: 600; letter-spacing: .34em; }
+
+  .ondertitel { margin-top: 30px; color: var(--oranje); font-weight: 600; font-size: 1.05rem; }
+  .dienst { margin-top: 22px; }
+  .dienst h2 { font-family: Rajdhani, sans-serif; font-size: 1.45rem; line-height: 1.2; }
+  .dienst p { margin-top: 4px; color: var(--tekst-zacht); line-height: 1.6; font-size: .98rem; }
+  .kopje { margin-top: 28px; color: var(--oranje); font-weight: 600; font-size: 1.05rem; }
+  h1 { font-family: Rajdhani, sans-serif; font-size: 1.9rem; line-height: 1.15; font-weight: 700; margin-top: 6px; }
+  .intro { margin-top: 6px; color: var(--tekst-zacht); line-height: 1.6; font-size: .98rem; }
+
+  .waarden { display: grid; gap: 14px; margin-top: 24px; }
+  .waarde { border-left: 3px solid var(--oranje); padding-left: 16px; }
+  .waarde h2 { font-family: Rajdhani, sans-serif; font-size: 1.2rem; line-height: 1.2; }
+  .waarde p { color: var(--tekst-zacht); font-size: .9rem; line-height: 1.5; }
+
+  hr { border: 0; border-top: 1px solid var(--lijn); margin: 30px 0 22px; }
+  .contactkop { font-family: Rajdhani, sans-serif; font-size: 1.45rem; line-height: 1.2; margin-top: 4px; }
+  .contacttekst { margin-top: 4px; color: var(--tekst-zacht); font-size: .98rem; line-height: 1.6; margin-bottom: 20px; }
+  .persoon { font-family: Rajdhani, sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+  .functie { color: var(--tekst-zacht); font-size: .88rem; margin-top: 2px; }
+  .contact { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+  .contact a { color: var(--tekst); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+  .contact a:hover { color: var(--oranje); }
+  .contact svg { width: 18px; height: 18px; flex: none; stroke: var(--oranje); }
+
+  .bouw {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 28px; padding: 12px 18px; border-radius: 8px;
+    border: 2px dashed var(--oranje); color: var(--oranje);
+    background: rgba(245,159,0,.08);
+    font-size: 1.05rem; font-weight: 700; letter-spacing: .03em;
+  }
+  .bouw svg { width: 20px; height: 20px; stroke: var(--oranje); }
+  footer { margin-top: 24px; font-size: .78rem; color: #8aa0b6; }
+
+  @media (max-width: 480px) {
+    .kaart { padding: 34px 24px 28px; }
+    .logo { gap: 12px; }
+    .logo svg { width: 62px; height: 50px; }
+    .logo .naam { font-size: 1.95rem; }
+    .logo .sub { font-size: .52rem; letter-spacing: .3em; }
+    h1 { font-size: 1.6rem; }
+    .decor { width: 320px; right: -140px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="kaart">
+  <svg class="decor" viewBox="0 0 80 64" aria-hidden="true">
+    <path d="M28 10 A22 22 0 0 0 28 54" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="5 6.52"/>
+    <path d="M28 15 A17 17 0 0 0 28 49" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="28" cy="32" r="4" fill="#FFFFFF"/>
+    <path d="M31 32 Q35 10 39 32 Q43 52 47 32 Q51 16 55 32 Q59 44 63 32 Q67 26 70 32" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="75" cy="32" r="4.5" fill="#FFFFFF"/>
+  </svg>
+
+  <div class="logo" role="img" aria-label="Somtec Mechatronics">
+    <svg viewBox="0 0 80 64" aria-hidden="true">
+      <path d="M28 10 A22 22 0 0 0 28 54" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="5 6.52"/>
+      <path d="M28 15 A17 17 0 0 0 28 49" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="28" cy="32" r="4" fill="#FFFFFF"/>
+      <path d="M31 32 Q35 10 39 32 Q43 52 47 32 Q51 16 55 32 Q59 44 63 32 Q67 26 70 32" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="75" cy="32" r="4.5" fill="#F59F00"/>
+    </svg>
+    <div class="woord">
+      <div class="naam">SOMTEC</div>
+      <div class="sub">MECHATRONICS</div>
+    </div>
+  </div>
+
+  <p class="ondertitel">Betrokken, betrouwbaar en met oog voor kwaliteit.</p>
+  <div class="dienst">
+    <h2>Mechatronische installaties</h2>
+    <p>Installeren, onderhouden, repareren, programmeren en optimaliseren.</p>
+  </div>
+
+  <div class="kopje">Waarom Somtec</div>
+  <p class="intro">Een zelfstandig technisch partner die meedenkt, verantwoordelijkheid neemt en ontzorgt.</p>
+
+  <div class="waarden">
+    <div class="waarde">
+      <h2>Betrokken</h2>
+      <p>Uw installatie en uw proces staan centraal. Open communicatie en een no-nonsense aanpak.</p>
+    </div>
+    <div class="waarde">
+      <h2>Betrouwbaar</h2>
+      <p>Afspraak is afspraak. Ruime ervaring in industriële techniek en technische serviceverlening.</p>
+    </div>
+    <div class="waarde">
+      <h2>Oog voor kwaliteit</h2>
+      <p>Zorgvuldig uitgevoerd werk met een kritische blik, zodat u erop kunt vertrouwen dat uw installatie werkt.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="kopje" style="margin-top:0">Contact</div>
+  <h2 class="contactkop">Benieuwd of ik iets voor u kan betekenen?</h2>
+  <p class="contacttekst">Bel of mail, dan denk ik graag met u mee.</p>
+
+  <div class="persoon">Jeroen Somers</div>
+  <div class="functie">Eigenaar</div>
+
+  <ul class="contact">
+    <li>
+      <a href="tel:+31623566154">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        06 – 23 56 61 54
+      </a>
+    </li>
+    <li>
+      <a href="mailto:info@somtec.nl">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        info@somtec.nl
+      </a>
+    </li>
+    <li>
+      <a href="https://www.somtec.nl">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>
+        www.somtec.nl
+      </a>
+    </li>
+  </ul>
+
+  <div class="bouw">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+    Deze website is in aanbouw
+  </div>
+
+  <footer>
+    © <span id="jaar"></span> Somtec-mechatronics
+    <!-- Na KvK-inschrijving: · KvK 00000000 -->
+  </footer>
+</main>
+
+<script>
+  document.getElementById('jaar').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
